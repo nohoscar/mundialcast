@@ -1,0 +1,23 @@
+# Deploy en Render desde GitHub (https://render.com)
+# 1. Sube este repo a GitHub
+# 2. En Render: New + > Blueprint > conecta el repo
+# Render detecta este archivo y crea el servicio automaticamente.
+services:
+  - type: web
+    name: mundialcast
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # La plataforma ya entrega HTTPS, asi que servimos HTTP plano.
+      - key: HTTP_ONLY
+        value: "1"
+      # Render asigna PORT automaticamente.
+      # Para que funcione entre redes distintas, agrega un TURN:
+      # - key: TURN_URL
+      #   value: turn:tu-servidor-turn:3478
+      # - key: TURN_USERNAME
+      #   value: usuario
+      # - key: TURN_CREDENTIAL
+      #   value: clave

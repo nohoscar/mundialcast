@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MundialCast</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>⚽ MundialCast</h1>
+    <div class="name-row">
+      <input id="name" type="text" placeholder="Nombre de este dispositivo" maxlength="40" />
+    </div>
+  </header>
+
+  <main>
+    <!-- Panel para transmitir -->
+    <section class="panel">
+      <h2>Transmitir</h2>
+      <div class="btn-row">
+        <button id="shareScreen" class="btn primary">📺 Compartir pantalla</button>
+        <button id="shareCamera" class="btn">📷 Compartir cámara</button>
+        <button id="stopShare" class="btn danger" hidden>⏹ Detener</button>
+      </div>
+      <video id="localVideo" autoplay muted playsinline hidden></video>
+      <p id="localStatus" class="status"></p>
+    </section>
+
+    <!-- Panel para ver transmisiones -->
+    <section class="panel">
+      <h2>Transmisiones disponibles</h2>
+      <div id="broadcasters" class="broadcaster-list">
+        <p class="empty">Nadie está transmitiendo todavía…</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Visor a pantalla completa -->
+  <div id="viewer" class="viewer" hidden>
+    <div class="viewer-bar">
+      <span id="viewerTitle"></span>
+      <div class="viewer-controls">
+        <button id="audioToggle" class="btn small">🔊 Audio del partido</button>
+        <input id="volume" type="range" min="0" max="1" step="0.05" value="1" />
+        <button id="fsToggle" class="btn small">⛶ Pantalla completa</button>
+        <button id="closeViewer" class="btn small">✕ Cerrar</button>
+      </div>
+    </div>
+    <video id="remoteVideo" autoplay playsinline></video>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
